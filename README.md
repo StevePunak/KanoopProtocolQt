@@ -16,6 +16,13 @@ Qt library providing threaded HTTP operations and an auto-reconnecting MQTT clie
 |---------|-------------|
 | [KanoopCommonQt](https://github.com/StevePunak/KanoopCommonQt) | Threading, logging, time utilities |
 
+## Development shell
+
+`nix develop` gives the toolchain: CMake, Ninja, mold, GCC, and Qt 6 with every module the
+lta-qt-mains tree uses, Mqtt and SerialBus included. Every lta-qt-mains project has the same
+shell, so the one in any project builds the whole superproject. nixpkgs is locked to the
+revision the LTA NixOS images use, so the shell's Qt is the devices' Qt.
+
 ## Building
 
 KanoopProtocolQt is typically built as part of the [meta-qt-mains](https://github.com/epcpower/meta-qt-mains) superproject. To build standalone:
